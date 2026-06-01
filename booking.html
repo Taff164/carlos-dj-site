@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DJ CARLOS | Book</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d0d0d;
+      --purple: #8b5cf6;
+      --pink: #ec4899;
+      --text: #f8f8ff;
+      --muted: #b3b3c5;
+      --panel: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(circle at top left, rgba(139,92,246,0.18), transparent 20%),
+                  radial-gradient(circle at bottom right, rgba(236,72,153,0.16), transparent 22%),
+                  var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(139,92,246,0.14), rgba(236,72,153,0.12), transparent 72%);
+      opacity: 0.85;
+      pointer-events: none;
+      z-index: -1;
+      animation: shimmer 14s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { transform: translate(0,0); }
+      50% { transform: translate(-20px, 18px); }
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 1.5rem clamp(1.5rem, 3vw, 4rem);
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links .active {
+      color: var(--pink);
+    }
+
+    .page-heading {
+      max-width: 760px;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+      will-change: opacity, transform;
+    }
+
+    .fade-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .form-panel.fade-up {
+      transition-delay: 0.05s;
+    }
+
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(13, 13, 13, 0.96);
+      z-index: 1000;
+      opacity: 1;
+      transition: opacity 0.45s ease;
+    }
+
+    .loader-overlay.loaded {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loader-card {
+      text-align: center;
+      display: grid;
+      gap: 1.25rem;
+      width: min(420px, 90vw);
+    }
+
+    .loader-logo {
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--purple), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 28px rgba(139,92,246,0.85), 0 0 40px rgba(236,72,153,0.6);
+    }
+
+    .loader-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      overflow: hidden;
+    }
+
+    .loader-bar span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--purple), var(--pink));
+      animation: loaderFill 1.5s ease-in-out infinite;
+    }
+
+    @keyframes loaderFill {
+      0%, 100% { width: 0%; }
+      50% { width: 100%; }
+    }
+
+    .site-footer {
+      margin-top: 3rem;
+      padding: 1.75rem 1.5rem 1rem;
+      border-top: 1px solid rgba(236,72,153,0.18);
+      color: var(--muted);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .footer-icon:hover,
+    .footer-icon:focus-visible {
+      transform: translateY(-2px);
+      background: rgba(236,72,153,0.16);
+      box-shadow: 0 12px 28px rgba(236,72,153,0.18);
+      outline: none;
+    }
+
+    .footer-contact a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(236,72,153,0.55);
+    }
+
+    .footer-copy {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .footer-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--pink);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .headline {
+      font-size: clamp(2.75rem, 6vw, 4.2rem);
+      line-height: 1.0;
+      letter-spacing: -0.05em;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #f8f8ff;
+      text-shadow:
+        0 0 12px rgba(139,92,246,0.55),
+        0 0 24px rgba(236,72,153,0.4);
+    }
+
+    .headline span {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--purple), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+    }
+
+    .description {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .form-panel {
+      width: 100%;
+      max-width: 920px;
+      padding: 2rem;
+      border-radius: 2rem;
+      background: radial-gradient(circle at top left, rgba(139,92,246,0.24), transparent 25%),
+                  radial-gradient(circle at bottom right, rgba(236,72,153,0.18), transparent 22%),
+                  var(--panel);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 0 55px rgba(0,0,0,0.35);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    .form-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.03), transparent 35%);
+      pointer-events: none;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.65rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 1rem 1.1rem;
+      min-height: 48px;
+      border-radius: 1.4rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(139,92,246,0.8);
+      box-shadow: 0 0 0 4px rgba(139,92,246,0.12);
+    }
+
+    textarea {
+      min-height: 180px;
+      resize: vertical;
+    }
+
+    .submit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .submit-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: linear-gradient(135deg, rgba(139,92,246,0.95), rgba(236,72,153,0.95));
+      color: white;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 14px 36px rgba(139,92,246,0.3);
+      overflow: hidden;
+    }
+
+    .btn-submit:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+      box-shadow: 0 10px 24px rgba(139,92,246,0.18);
+      transform: none;
+    }
+
+    .btn-submit .btn-spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255,255,255,0.45);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .btn-submit.loading .btn-spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .btn-submit:hover,
+    .btn-submit:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 45px rgba(236,72,153,0.3);
+      outline: none;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 50;
+    }
+
+    .modal-overlay.visible {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(560px, 100%);
+      background: rgba(13, 13, 13, 0.98);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      display: grid;
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .modal-icon {
+      width: 80px;
+      height: 80px;
+      margin-inline: auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(139,92,246,0.95), rgba(236,72,153,0.95));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 30px rgba(139,92,246,0.35);
+    }
+
+    .modal-icon span {
+      color: white;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .modal-title {
+      font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: white;
+    }
+
+    .modal-copy {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .modal-close {
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: linear-gradient(135deg, rgba(139,92,246,0.95), rgba(236,72,153,0.95));
+      color: white;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 14px 36px rgba(139,92,246,0.3);
+    }
+
+    .modal-close:hover,
+    .modal-close:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 45px rgba(236,72,153,0.3);
+      outline: none;
+    }
+
+    @media (max-width: 860px) {
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 1rem 0.9rem;
+      }
+
+      .submit-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="loader-overlay" id="pageLoader">
+    <div class="loader-card">
+      <div class="loader-logo">DJ CARLOS</div>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+  <nav>
+    <div class="brand">DJ CARLOS</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="mixes.html">Mixes</a></li>
+      <li><a class="active" href="booking.html">Book</a></li>
+    </ul>
+  </nav>
+
+  <section class="page-heading fade-up">
+    <div class="eyebrow">Booking Request</div>
+    <h1 class="headline">Reserve DJ Carlos for your next event.</h1>
+    <p class="description">Fill out the form below and get a fast response for live DJ services across Mexico City and beyond. Perfect for weddings, corporate events, club nights, and private parties.</p>
+  </section>
+
+  <section class="form-panel fade-up">
+    <form id="bookingForm" action="https://formspree.io/f/xrednzbg" method="POST">
+      <div class="field-grid">
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+        <div>
+          <label for="eventDate">Event Date</label>
+          <input type="date" id="eventDate" name="event_date" required />
+        </div>
+        <div>
+          <label for="eventType">Event Type</label>
+          <select id="eventType" name="event_type" required>
+            <option value="">Select an event type</option>
+            <option>Wedding</option>
+            <option>Corporate</option>
+            <option>Club Night</option>
+            <option>Private Party</option>
+          </select>
+        </div>
+        <div class="field-full">
+          <label for="venue">Venue Name</label>
+          <input type="text" id="venue" name="venue_name" placeholder="Venue or location" required />
+        </div>
+        <div class="field-full">
+          <label for="budget">Budget Range</label>
+          <select id="budget" name="budget_range" required>
+            <option value="">Select a budget range</option>
+            <option>Under $500</option>
+            <option>$500–$1,000</option>
+            <option>$1,000–$2,500</option>
+            <option>$2,500+</option>
+          </select>
+        </div>
+        <div class="field-full">
+          <label for="details">Additional Details</label>
+          <textarea id="details" name="details" placeholder="Tell us about your event, audience size, vibe, or special requests..."></textarea>
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <p class="submit-note">Your request will be sent securely to DJ Carlos’s booking team. You’ll receive confirmation shortly after submission.</p>
+        <button type="submit" class="btn-submit" id="submitButton">
+          <span class="btn-text">Send Booking Request</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+    </form>
+
+    <div id="confirmationModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <div class="modal-icon" aria-hidden="true">
+          <span>✓</span>
+        </div>
+        <h2 id="modalTitle" class="modal-title">Booking Request Sent!</h2>
+        <p class="modal-copy">Carlos will review your request and get back to you within 24 hours.</p>
+        <button type="button" id="closeModal" class="modal-close">Close</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-row">
+      <div class="footer-social" aria-label="Social links">
+        <a href="#" class="footer-icon" aria-label="SoundCloud">☁️</a>
+        <a href="#" class="footer-icon" aria-label="Spotify">🎵</a>
+        <a href="#" class="footer-icon" aria-label="Instagram">📷</a>
+        <a href="#" class="footer-icon" aria-label="YouTube">▶️</a>
+      </div>
+      <div class="footer-contact">
+        <a href="mailto:booking@djcarlos.com">booking@djcarlos.com</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 DJ Carlos. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('bookingForm');
+    const confirmationModal = document.getElementById('confirmationModal');
+    const closeModal = document.getElementById('closeModal');
+    const submitButton = document.getElementById('submitButton');
+    const submitButtonText = submitButton.querySelector('.btn-text');
+
+    function setSubmitState(isSubmitting) {
+      submitButton.disabled = isSubmitting;
+      submitButton.classList.toggle('loading', isSubmitting);
+      submitButtonText.textContent = isSubmitting ? 'Sending...' : 'Send Booking Request';
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      setSubmitState(true);
+
+      const data = new FormData(form);
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        form.reset();
+        confirmationModal.classList.add('visible');
+      } else {
+        alert('Sorry, there was an issue sending your request. Please try again or email booking@djcarlos.com.');
+      }
+
+      setSubmitState(false);
+    });
+
+    closeModal.addEventListener('click', () => {
+      window.location.reload();
+    });
+
+    function initFadeUpAnimations() {
+      const elements = document.querySelectorAll('.fade-up');
+      if (!elements.length || !('IntersectionObserver' in window)) {
+        elements.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.15 });
+
+      elements.forEach((element) => observer.observe(element));
+    }
+
+    initFadeUpAnimations();
+    const pageLoader = document.getElementById('pageLoader');
+    window.addEventListener('load', () => {
+      pageLoader.classList.add('loaded');
+      setTimeout(() => pageLoader.remove(), 500);
+    });
+  </script>
+</body>
+</html>
