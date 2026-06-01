@@ -28,6 +28,18 @@ Repository: https://github.com/Taff164/carlos-dj-site
 2. Open `index.html`, `mixes.html`, or `booking.html` directly.
 3. For local audio playback, make sure the MP3 files are present in the project folder.
 
+## Live Preview
+
+- Use a simple static server if you want a local preview with browser history enabled.
+- Example: `npx serve .` from the `Dj Booking` folder, then open the displayed local URL.
+- Or install a live server extension in VS Code and open `index.html` from the workspace.
+
+## Screenshots
+
+> Replace the following placeholder image path with your own screenshot if desired.
+
+![DJ Carlos Homepage](./screenshot-homepage.png)
+
 ## Notes
 
 - The form submits using Formspree. Update the `action` URL in `booking.html` if you need a different endpoint.
